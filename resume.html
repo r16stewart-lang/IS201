@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elf Resume – North Pole Workshop</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: url("https://cdn.pixabay.com/photo/2016/11/29/09/32/christmas-1869605_1280.jpg") no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Nunito', sans-serif;
+      color: #2d2d2d;
+      margin: 0;
+      padding: 0;
+    }
+    .resume-container {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 60px auto;
+      max-width: 900px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    h1, h2, h3 {
+      font-family: 'Fredoka One', cursive;
+      color: #b30000;
+      letter-spacing: 1px;
+    }
+    .section-title {
+      border-left: 6px solid #1e7c1e;
+      padding-left: 12px;
+      margin-top: 30px;
+    }
+    .snowflake {
+      color: #1e90ff;
+      margin-right: 6px;
+    }
+
+    /* Elf peek animation */
+    .peek-elf {
+      position: fixed;
+      right: -180px;
+      width: 140px;
+      z-index: 9999;
+      transition: right 0.8s ease;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .peek1 { top: 25%; }
+    .peek2 { top: 50%; }
+    .peek3 { top: 75%; }
+    .show-elf { right: 0px; }
+  </style>
+</head>
+
+<body>
+  <div class="resume-container">
+    <h1 class="text-center mb-4">⭐ Spencer J Peppermint ⭐</h1>
+    <h3 class="text-center" style="color:#1e7c1e;">Senior Elf • North Pole Toy Workshop</h3>
+    <p class="text-center mb-4" style="font-style: italic;">
+      “Bringing magic, toys & holiday cheer worldwide since 1823.”
+    </p>
+
+    <h2 class="section-title"><span class="snowflake">❄️</span>Profile</h2>
+    <p>
+      Cheerful, highly experienced elf with over <strong>200 years</strong> of dedicated service in toy crafting,
+      sleigh logistics, and holiday operations. Expert in high-speed toy assembly, festive morale boosting,
+      and global Christmas Eve delivery coordination.
+    </p>
+
+    <h2 class="section-title"><span class="snowflake">❄️</span>Experience</h2>
+    <h4>Master Toy Craftsman — Santa’s Workshop</h4>
+    <p class="text-muted">1823 – Present</p>
+    <ul>
+      <li>Crafted over 1.4 million toys (wooden trains, plush reindeer, magical snow globes) with top-tier “joy rating.”</li>
+      <li>Trained 120+ junior elves in toy safety, wrapping, and enchantment protocols.</li>
+      <li>Implemented “Candy-Cane Lean Workflow” cutting toy production time by 22%.</li>
+    </ul>
+
+    <h4>Senior Shelf & Surveillance Elf — Elf on the Shelf Division</h4>
+    <p class="text-muted">1921 – 2020</p>
+    <ul>
+      <li>Completed 150+ covert assignments without a single detection incident.</li>
+      <li>Filed nightly Naughty/Nice reports directly to Santa with perfect accuracy.</li>
+      <li>Awarded “Silence Star” for excellence in stealth and humility.</li>
+    </ul>
+
+    <h4>Reindeer Snack & Sleigh-Load Specialist — SleighOps Crew</h4>
+    <p class="text-muted">1903 – 1950</p>
+    <ul>
+      <li>Managed reindeer nutrition & rest schedules to ensure safe global flight routes.</li>
+      <li>Optimized gift load balance to reduce sleigh drag by 9% on long-distance routes.</li>
+    </ul>
+
+    <h2 class="section-title"><span class="snowflake">❄️</span>Skills</h2>
+    <ul>
+      <li>🎁 Magical Toy Engineering & Enchantment</li>
+      <li>🍪 Cookie-fueled Productivity & Workshop Cheer</li>
+      <li>🛷 Sleigh Loading & Cargo Optimization</li>
+      <li>✨ Glitter & Sparkle Application for Extra Holiday Magic</li>
+      <li>🎄 Seasonal Logistics & Gift Distribution Planning</li>
+    </ul>
+
+    <h2 class="section-title"><span class="snowflake">❄️</span>Education & Training</h2>
+    <ul>
+      <li>North Pole Institute of Festive Engineering — Master Toycraft Diploma (1822)</li>
+      <li>Rudolph Flight Academy — Sleigh Safety & Reindeer Handling (1819)</li>
+    </ul>
+
+    <h2 class="section-title"><span class="snowflake">❄️</span>Awards & Honors</h2>
+    <ul>
+      <li>Golden Candy-Cane Medal — Excellence in Toy Crafting (7×)</li>
+      <li>North Pole Cheer Ribbon — Outstanding Holiday Spirit</li>
+      <li>Sleigh Safety Honor — For Zero Flight Incidents (50 years)</li>
+    </ul>
+
+    <div class="text-center mt-4">
+      <a href="index.html" class="btn btn-danger btn-lg">🎅 Back to Main Site</a>
+    </div>
+  </div>
+
+  <!-- Elf peekers -->
+  <img class="peek-elf peek1" src="https://gallery.yopriceville.com/var/albums/Free-Clipart-Pictures/Christmas-PNG/Transparent_Christmas_Elf.png?m=1629785618" alt="Elf peeking">
+  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const elves = document.querySelectorAll(".peek-elf");
+      setTimeout(() => elves.forEach(e => e.classList.add("show-elf")), 300);
+
+      let hideTimeout;
+      function hideElves() {
+        elves.forEach(e => e.classList.remove("show-elf"));
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => {
+          elves.forEach(e => e.classList.add("show-elf"));
+        }, 4000);
+      }
+      elves.forEach(e => e.addEventListener("mouseenter", hideElves));
+    });
+  </script>
+</body>
+</html>

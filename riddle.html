@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Christmas Riddle Generator</title>
+  <style>
+    /* Simple styles, do not rely on external CSS per assignment suggestion */
+    :root{ --bg:#fffdf7; --card:#ffffff; --accent:#b71c1c; }
+    body{ font-family: "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); margin:0; padding:24px; color:#222; }
+    .wrap{ max-width:760px; margin:24px auto; background:var(--card); padding:18px; border-radius:12px; box-shadow:0 8px 30px rgba(10,15,30,0.06);}
+    h1{ margin-top:0; color:var(--accent); }
+    button{ background:var(--accent); color:#fff; border:0; padding:10px 14px; border-radius:8px; cursor:pointer; }
+    .riddle-area{ margin:18px 0; font-size:1.15rem; min-height:56px; display:flex; align-items:center; }
+    .controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+    .past-list { margin-top:14px; font-size:0.95rem; color:#444; }
+    .small { font-size:0.9rem; color:#666; }
+  </style>
+</head>
+<style>
+  body {
+    background-image: url("https://images.unsplash.com/photo-1732728526840-4576b28519a3?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Y2hyaXRzbWFzJTIwYmFja2dyb3VuZHxlbnwwfHwwfHx8MA%3D%3D");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed; /* Gives a nice parallax effect */
+  }
+</style>
+
+<body>
+  <div class="wrap" role="main">
+    <h1>Christmas Riddle Generator</h1>
+    <p class="small">Click <strong>New Riddle</strong> to get a festive riddle. Click <strong>Show Answer</strong> to reveal it. Riddles and answers are family-friendly and original.</p>
+
+    <div class="controls" aria-live="polite">
+      <button id="newBtn">New Riddle</button>
+      <button id="showBtn" disabled>Show Answer</button>
+      <button id="copyBtn">Copy Riddle</button>
+    </div>
+
+    <div class="riddle-area" id="riddleArea" aria-atomic="true">
+      <em id="riddleText">Press <strong>New Riddle</strong> to begin 🎄</em>
+    </div>
+
+    <div class="small">Answer: <span id="answerText" style="font-weight:600;color:#0b3d91"></span></div>
+
+    <div class="past-list" id="history">
+      <strong>Past riddles:</strong>
+      <ol id="histList"></ol>
+    </div>
+
+    <p class="small">Linked from scratch page. This app is single-file (HTML+CSS+JS).</p>
+  </div>
+
+<script>
+/* Simple Christmas riddle generator — all in one page */
+(function(){
+  const riddles = [
+    {q:"I have a red hat and a laugh so hearty; I slide down chimneys to brighten the party. Who am I?", a:"Santa Claus"},
+    {q:"I'm hung with care and full of charm; I sparkle at night on a line like yarn. What am I?", a:"Christmas lights"},
+    {q:"Up on the rooftop I make my sound, hooves on the shingles as I touch the ground. Who am I?", a:"A reindeer"},
+    {q:"I come with ribbon, paper, and bow; you open me on the bright morning of snow. What am I?", a:"A christmas present"},
+    {q:"Striped and red, I rest on a tree;  a wintry snack, sugary sweet. What am I?", a:"A candy cane"},
+    {q:"I am green with tinsel and a star at my top; families gather where I make my stop. What am I?", a:"A Christmas tree"},
+    {q:"Children will play my game in the yard, white powder balls and a sky full of stars. What winter game?", a:"Snowball fight"},
+    {q:"I jingle and dangle on the doors and the walls, you hear me when holiday cheer comes to call. What am I?", a:"A jingle bell"},
+    {q:"Warm and cozy, by the fire you sit; cocoa in hand, and songs that fit. What season am I?", a:"Christmas!!"}
+  ];
+
+  const newBtn = document.getElementById('newBtn');
+  const showBtn = document.getElementById('showBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const riddleText = document.getElementById('riddleText');
+  const answerText = document.getElementById('answerText');
+  const histList = document.getElementById('histList');
+
+  let current = null;
+  const history = [];
+
+  function pickRiddle(){
+    const idx = Math.floor(Math.random()*riddles.length);
+    current = riddles[idx];
+    riddleText.textContent = current.q;
+    answerText.textContent = '';
+    showBtn.disabled = false;
+    // update history
+    history.unshift(current.q);
+    if(history.length>6) history.pop();
+    renderHistory();
+  }
+
+  function showAnswer(){
+    if(current) answerText.textContent = current.a;
+  }
+
+  function renderHistory(){
+    histList.innerHTML = '';
+    history.forEach((h,i)=> {
+      const li = document.createElement('li');
+      li.textContent = h;
+      histList.appendChild(li);
+    });
+  }
+
+  newBtn.addEventListener('click', pickRiddle);
+  showBtn.addEventListener('click', showAnswer);
+  copyBtn.addEventListener('click', function(){
+    const text = current ? (current.q + " — " + current.a) : riddleText.textContent;
+    navigator.clipboard?.writeText(text).then(()=> {
+      copyBtn.textContent = 'Copied!';
+      setTimeout(()=> copyBtn.textContent = 'Copy Riddle', 1200);
+    }).catch(()=> {
+      alert('Copy failed — select and copy manually.');
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* scratch.css - created from scratch for the assignment */
+/* Font family and base color */
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  color: #14213d; /* font color specified */
+  line-height: 1.5;
+  margin: 0;
+  background: linear-gradient(180deg, #fff7f9 0%, #f0fbff 100%); /* custom background color */
+}
+
+/* Styling blocks / divs (three main block classes used in HTML) */
+.block {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 8px 20px rgba(10,20,40,0.06);
+}
+
+/* header-specific */
+.header-block h1 {
+  margin: 0 0 8px 0;
+  font-size: 1.9rem;
+  color: #0b3d91;
+}
+
+/* content block custom list styles */
+.content-block ol { padding-left: 1.1rem; }
+.content-block ul { margin-top:8px; }
+
+/* media block: image */
+.hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* caption style (another style definition) */
+.caption {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+/* video wrap (style #4) */
+.video-wrap iframe {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+/* anchor link style (font color specified again) */
+.anchor-link {
+  color: #c51d3b;
+  text-decoration: underline;
+}
+
+/* navtop */
+.navtop {
+  background: #ffffffa8;
+  padding: 10px 16px;
+  box-shadow: 0 3px 10px rgba(8,15,30,0.04);
+}
+
+/* footer */
+.footer {
+  text-align: center;
+  padding: 18px 8px;
+  margin-top: 24px;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* small responsive tweaks */
+@media (max-width:720px) {
+  .block { margin: 16px; padding: 12px; }
+  .header-block h1 { font-size: 1.4rem; }
+}

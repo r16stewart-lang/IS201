@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryan Stewart — Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root{
+      --brand:#0b5ed7;
+      --muted:#6c757d;
+    }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#333; }
+    .hero { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); padding:6rem 0; }
+    .card-hero { border:0; box-shadow:0 6px 30px rgba(15,23,42,0.06); }
+    .social a { color:var(--brand); margin-right:12px; }
+    footer { padding:2rem 0; color:var(--muted); }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Ryan Stewart</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="scratch.html">Scratch (project)</a></li>
+        <li class="nav-item"><a class="nav-link" href="riddle.html">Christmas Riddles</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <div class="card card-hero p-4">
+          <div class="card-body">
+            <h1 class="display-5">Your Favorite Christmas Elf!</h1>
+            <p class="lead text-muted">Designing and producing toys and smiles since before your great, great, great, great grandma was a kid. Special interest in snow, christmas trees, and sweet treats</p>
+            <p>
+              <a class="btn btn-primary me-2" href="resume.html">View Résumé</a>
+              <a class="btn btn-outline-secondary" href="scratch.html">Open Scratch Page</a>
+            </p>
+            <div class="social mt-3">
+              <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="bi bi-github fs-4"></i></a>
+              <a href="https://www.linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin fs-4"></i></a>
+              <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="bi bi-twitter fs-4"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-5 text-center">
+        <img src="https://images.unsplash.com/photo-1765154017398-2380d2dbae9f?q=80&w=985&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="work desk" class="img-fluid rounded shadow-sm">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <h2 class="h4 mb-3">Selected Projects</h2>
+    <div class="row gy-4">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1765147214613-2ee8853ca50d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDd8dzE1SGZRb3l6WFV8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="visualization">
+          <div class="card-body">
+            <h5 class="card-title">Interactive Tableau Embed</h5>
+            <p class="card-text text-muted">Christmas Tableau Viz (see Scratch page).</p>
+            <a href="scratch.html#tableau" class="stretched-link">Open in scratch</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1765126833641-85d8f3ee295d?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDEwfHcxNUhmUW95elhVfHxlbnwwfHx8fHw%3D" class="card-img-top" alt="app">
+          <div class="card-body">
+            <h5 class="card-title">A christmas game</h5>
+            <p class="card-text text-muted">Try it if you dare.</p>
+            <a href="riddle.html" class="stretched-link">Open riddle app</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1763888428856-edd6bdfe477a?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDN8dzE1SGZRb3l6WFV8fGVufDB8fHx8fA%3D%3D" class="card-img-top" alt="resume">
+          <div class="card-body">
+            <h5 class="card-title">My Resume</h5>
+            <p class="card-text text-muted">Please, do read.</p>
+            <a href="resume.html" class="stretched-link">View résumé</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-white border-top">
+  <div class="container d-flex justify-content-between align-items-center">
+    <small class="text-muted">© Elf's portfolio</small>
+    <div>
+      <a href="https://opensource.org/" target="_blank" class="me-3 text-muted">Open source</a>
+      <a href="scratch.html" class="text-muted">Scratch page</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

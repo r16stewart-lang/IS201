@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scratch — Xmas Escape Room (Tableau + Video)</title>
+  <!-- External stylesheet created from scratch -->
+  <link rel="stylesheet" href="scratch.css">
+</head>
+<body>
+  <!-- Navigation back to professional pages -->
+  <nav class="navtop">
+    <a href="index.html">← Back to Professional Site</a>
+  </nav>
+
+  <!-- Div 1: header block -->
+  <div class="block header-block" id="top">
+    <h1>Christmas Escape Room — Scratch Page</h1>
+    <p class="lead">This from-scratch page demonstrates required HTML & CSS elements for the class assignment.</p>
+  </div>
+
+  <!-- Div 2: content block (lists requirement: unordered inside ordered) -->
+  <div class="block content-block">
+    <h2 id="lists">Nested Lists Example</h2>
+    <ol>
+      <li>Holiday preparation
+        <ul>
+          <li>Buy gifts</li>
+          <li>Decorate tree</li>
+          <li>Make hot cocoa</li>
+        </ul>
+      </li>
+      <li>Escape-room plan
+        <ul>
+          <li>Set clues</li>
+          <li>Place props</li>
+          <li>Find my shelf</li>
+        </ul>
+      </li>
+      <li>Celebrate</li>
+    </ol>
+    <p>Jump to the Tableau embed: <a href="#tableau" class="anchor-link">See my Image</a></p>
+  </div>
+
+  <!-- Div 3: media block (image & youtube embed & anchor) -->
+  <div class="block media-block" id="tableau">
+    <h2>My Image</h2>
+
+    <!-- image not from Bootstrap, from Unsplash -->
+    <figure>
+      <img src="https://images.unsplash.com/photo-1764838920202-d4eeb1f68fd8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDQ2fHcxNUhmUW95elhVfHxlbnwwfHx8fHw%3D" alt="Christmas decorations" class="hero-img">
+      <figcaption class="caption">Public image from Unsplash (Christmas decorations)</figcaption>
+    </figure>
+
+    <!-- Embedded YouTube video -->
+    <div class="video-wrap">
+      <h3>YouTube (embedded)</h3>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/kdtcNWC9nUQ" title="The Grinch — YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+<!-- Responsive Tableau Embed -->
+<div class="tableau-wrap" style="display: flex; flex-direction: column; align-items: center; max-width: 1200px; margin: 0 auto;">
+  <h3>Interactive Tableau Visualization</h3>
+
+  <!-- Responsive wrapper -->
+  <div style="position: relative; width: 100%; padding-bottom: 75%; /* adjust ratio as needed */">
+    <iframe
+      src="https://public.tableau.com/views/XmasEscapeRoom/Start?:embed=y&:showVizHome=no"
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+    </iframe>
+  </div>
+
+  <p class="small">Tableau Public viz by E. Piwowarska</p>
+</div>
+h
+
+
+
+  <!-- small web app link -->
+  <div class="block app-block">
+    <h2>Small App (single page)</h2>
+    <p>Try the Christmas riddle generator: <a href="riddle.html">Open Riddle Generator</a></p>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made for IS final project — scratch page. <a href="#top">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
